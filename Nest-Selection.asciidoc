@@ -1,0 +1,23 @@
+== Nest Selection
+
+=== By Annotation 
+
+[source,java]
+----
+  @Select("select * from users")
+    @Results(value = {
+         @Result(property = "addresses",javaType = List.class,
+                 column = "id",many = @Many(select = "com.techprimers.mybatis.springbootmybatis.mapper.AddressMapper.getAddressById"))
+    }
+    )
+    List<Users> findById();
+----
+
+`column = "id"` Users表中的id作为参数传递到`AddressMapper.getAddressById`的方法。
+
+`AddressMapper.getAddressById`如下：
+[source,java]
+----
+ @Select("select * from address where userid=#{userId}")
+    List<Address> getAddressById(Integer userId);
+----
