@@ -1,0 +1,21 @@
+== How to resolve Unable to load authentication plugin 'caching_sha2_password' issue
+
+参考： https://stackoverflow.com/questions/50387952/how-to-resolve-unable-to-load-authentication-plugin-caching-sha2-password-issu[How to resolve Unable to load authentication plugin 'caching_sha2_password' issue]
+
+解决方案,版本问题：
+[NOTE]
+Starting with MySQL 8.0.4, they have changed the default authentication plugin for MySQL server from mysql_native_password to caching_sha2_password.
+
+[source,xml]
+----
+<dependency>
+    <groupId>mysql</groupId>
+    <artifactId>mysql-connector-java</artifactId>
+    <scope>runtime</scope>
+    <version>8.0.13</version>
+</dependency>
+----
+
+== The server time zone value 'ÖÐ¹ú±ê×¼Ê±¼ä' is unrecognized or represents more than one time zone
+
+https://blog.csdn.net/qq_15653601/article/details/79940090
