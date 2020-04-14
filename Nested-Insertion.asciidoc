@@ -1,5 +1,88 @@
 目前我知道的是，MyBatis不支持嵌套插入。
 
+== 如何插入关联对象
+
+比如一个用户有多个住址，Model代码大概这样
+
+[source,java]
+----
+public class Users {
+
+    private String name;
+    private Long salary;
+    private Integer id;
+    private List<Address> addresses;
+    //setter and getter omited
+}
+
+public class Address {
+    private int id;
+    private String street;
+    private String details;
+    private int userId;
+    //setter and getter omited
+}
+----
+
+如何插入？ 基本想法就是先插入Users,然后获取插入的Users的`id`,然后再插入Address
+
+
+
+
+[source,java]
+----
+@Mapper
+@Component
+public interface UsersMapper {
+    @Insert("insert into users(name,salary) values(#{name},#{salary})")
+    @SelectKey(statement = "SELECT LAST_INSERT_ID()", keyProperty = "id",
+            before = false, resultType = Integer.class)
+    int insert(Users users);
+}
+
+// address mapper
+@Mapper
+@Component
+public interface AddressMapper {
+    @Insert("insert into address(street,details,userId) values(#{street},#{details},#{userId}) ")
+    @SelectKey(statement = "SELECT LAST_INSERT_ID()", keyProperty = "id",
+            before = false, resultType = Integer.class)
+    void insert(Address address);
+}
+----
+
+[NOTE]
+`#{userId}` 对应Address对象的`userId`属性。
+
+Controller的逻辑代码，插入Users对象后，新插入对象的Id会放入到原对象中，像这样：
+[source,java]
+----
+addressMapper.insert(address);
+System.out.println(users.getId());
+----
+
+完整代码：
+[source,java]
+----
+    @GetMapping("/update")
+    private List<Users> update() {
+
+        Users users = new Users();
+        users.setName("Youtube");
+        users.setSalary(2333L);
+
+        usersMapper.insert(users);
+        Address address=new Address();
+        address.setStreet("fifth avenue");
+        address.setDetails("what");
+        address.setUserId(users.getId());
+
+        addressMapper.insert(address);
+
+        System.out.println(users.getId());
+        return usersMapper.findAll();
+    }
+----
 
 == Reference List
 
