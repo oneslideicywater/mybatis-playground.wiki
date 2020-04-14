@@ -1,0 +1,6 @@
+目前我知道的是，MyBatis不支持嵌套插入。
+
+
+== Reference List
+
+1. https://stackoverflow.com/questions/44612574/mybatis-insert-association[MyBatis insert association]
