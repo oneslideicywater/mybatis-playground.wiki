@@ -130,6 +130,16 @@ public void updateUser(@RequestBody Users users){
 ----
 另外，可以让方法返回更新行的个数。这需要在mapper接口中声明返回值。
 
+=== delete
 
+[source,xml]
+----
+ <!--delete user by id-->
+    <delete id="deleteUserById" parameterType="int">
+        delete
+        from users
+        where id = #{id}
+    </delete>
+----
 
 
