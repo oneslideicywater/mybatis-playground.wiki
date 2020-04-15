@@ -35,6 +35,12 @@ public interface UsersMapper {
 ----
 其中 `resultType` ：返回类型 `id` 对应接口的方法。
 
+另外，为了使XML生效，应该 `application.properties` 中加入：
+
+[source,bash]
+----
+mybatis.mapper-locations= classpath:mapper/*.xml
+----
 参考：
 https://www.cnblogs.com/gavincoder/p/10105762.html#commentform[SpringBoot 整合 Mybatis + Mysql——XML配置方式]
 
