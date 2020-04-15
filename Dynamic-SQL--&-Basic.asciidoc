@@ -1,0 +1,29 @@
+== Basic
+
+[source,java]
+----
+    @Select("select name from users")
+    List<Users> findAllNames();
+
+    @Insert("insert into users(name,salary) values(#{name},#{salary})")
+    @SelectKey(statement = "SELECT LAST_INSERT_ID()", keyProperty = "id",
+            before = false, resultType = Integer.class)
+    int insert(Users users);
+
+    @Update("update users set name=#{name} where id=#{id}")
+    void update(Users user);
+
+    @Delete("delete from users;")
+    void deleteAll();
+----
+
+
+== Dynamic SQL 
+
+XML 支持全部特性，先说XML
+=== XML
+
+
+
+
+
