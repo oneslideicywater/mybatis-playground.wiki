@@ -1,0 +1,8 @@
+Mybatis支持两种方式进行数据库调用，XML方式和注解方式。
+
+== XML 
+
+参考：
+https://www.cnblogs.com/gavincoder/p/10105762.html#commentform[SpringBoot 整合 Mybatis + Mysql——XML配置方式]
+
+
