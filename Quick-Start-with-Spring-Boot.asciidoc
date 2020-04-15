@@ -98,6 +98,8 @@ https://www.cnblogs.com/gavincoder/p/10105762.html#commentform[SpringBoot 整合
         values (#{name}, #{salary})
     </insert>
 ----
+[Note]
+` useGeneratedKeys="true"` 代表使用自增主键，`keyProperty="id"` 代表对应对象属性名为id
 
 生成的主键可以使用getter方法获取：
 
