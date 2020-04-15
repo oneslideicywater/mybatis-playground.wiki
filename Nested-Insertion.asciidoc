@@ -1,4 +1,4 @@
-目前我知道的是，MyBatis注解方式不支持嵌套插入。目前注解方式的话，只能执行两次SQL
+目前我知道的是，MyBatis注解方式不支持嵌套插入。目前注解方式的话，只能执行两次SQL。即先插入一行，获取插入行的ID,然后作为外键插入关系对象。
 
 == 如何插入关联对象
 
@@ -24,7 +24,7 @@ public class Address {
 }
 ----
 
-如何插入？ 基本想法就是先插入Users,然后获取插入的Users的`id`,然后再插入Address
+如何插入？ 基本想法就是先插入Users,然后获取插入的Users的 `id`,然后再插入Address
 
 
 
@@ -52,7 +52,7 @@ public interface AddressMapper {
 ----
 
 [NOTE]
-`#{userId}` 对应Address对象的`userId`属性。
+`#{userId}` 对应Address对象的 `userId` 属性。
 
 Controller的逻辑代码，插入Users对象后，新插入对象的Id会放入到原对象中，像这样：
 [source,java]
