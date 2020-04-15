@@ -1,5 +1,27 @@
 Mybatis支持两种方式进行数据库调用，XML方式和注解方式。
 
+这次以用户（Users）和地址（Address）作为例子，DDL为：
+
+[source,sql]
+----
+CREATE TABLE users
+(
+    id int(11) NOT NULL AUTO_INCREMENT,
+    name varchar(100) NOT NULL,
+    salary float(10) DEFAULT NULL,
+    PRIMARY KEY (id)
+);
+
+CREATE TABLE Address
+(
+  id int primary key auto_increment,
+  street varchar(100) not null ,
+  details varchar(100) not null ,
+  userid int(11),
+  foreign key(userid) references users(id) on update cascade
+);
+----
+
 == XML 
 
 MyBatis将接口和xml进行映射，映射的方式如下：
@@ -44,4 +66,35 @@ mybatis.mapper-locations= classpath:mapper/*.xml
 参考：
 https://www.cnblogs.com/gavincoder/p/10105762.html#commentform[SpringBoot 整合 Mybatis + Mysql——XML配置方式]
 
+=== Insert
+
+==== 传入主键
+
+[source,xml]
+----
+    <!--insert user-->
+    <insert id="insertUser" parameterType="com.techprimers.mybatis.springbootmybatis.model.Users">
+        insert into users
+        values (#{id}, #{name}, #{salary})
+    </insert>
+----
+==== Auto-generated ID
+
+[source,xml]
+----
+ <!--insert with auto-generated id-->
+    <insert id="insertUserWithoutId" parameterType="com.techprimers.mybatis.springbootmybatis.model.Users"
+            useGeneratedKeys="true" keyProperty="id">
+        insert into users (name, salary)
+        values (#{name}, #{salary})
+    </insert>
+----
+
+生成的主键可以使用getter方法获取：
+
+[source,java]
+----
+ usersMapper.insertUserWithoutId(users);
+ System.out.println("auto-generated primary key :" +users.getId());
+----
 
