@@ -98,8 +98,8 @@ https://www.cnblogs.com/gavincoder/p/10105762.html#commentform[SpringBoot 整合
         values (#{name}, #{salary})
     </insert>
 ----
-[Note]
-` useGeneratedKeys="true"` 代表使用自增主键，`keyProperty="id"` 代表对应对象属性名为id
+[NOTE]
+ `useGeneratedKeys="true"` 代表使用自增主键，`keyProperty="id"` 代表对应对象属性名为id
 
 生成的主键可以使用getter方法获取：
 
@@ -108,4 +108,28 @@ https://www.cnblogs.com/gavincoder/p/10105762.html#commentform[SpringBoot 整合
  usersMapper.insertUserWithoutId(users);
  System.out.println("auto-generated primary key :" +users.getId());
 ----
+
+=== update
+
+[source,xml]
+----
+  <!--update user-->
+    <update id="updateUser" parameterType="com.techprimers.mybatis.springbootmybatis.model.Users">
+       update users set name=#{name},salary=#{salary}
+        where id=#{id}
+    </update>
+----
+传入用户，根据用户更新对象：
+
+[source,java]
+----
+@PutMapping("/updateUser")
+public void updateUser(@RequestBody Users users){
+    usersMapper.updateUser(users);
+}
+----
+另外，可以让方法返回更新行的个数。这需要在mapper接口中声明返回值。
+
+
+
 
