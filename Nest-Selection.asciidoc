@@ -123,6 +123,16 @@ one-to-one and one-to-many associations.
 
 === By XML
 
+|===
+| mapping | tag
+
+| One-to-One
+| <association>
+
+| One-to-Many
+| <collection>
+|===
+
 ==== 一对一映射
 
 下面使用association方式进行联表查询：
