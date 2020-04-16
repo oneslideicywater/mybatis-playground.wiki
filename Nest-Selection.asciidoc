@@ -1,9 +1,15 @@
 
 = Select 
+lifengqian@unicloud.com
+version 1.0.0 20190103
+:toc:
+:toc-title: Content
+:toclevels: 3
+:sectnums:
 
 In this blog,I'll test "select" family.
 
-== model
+== Model
 
 为了测试，制造一个很不自然地例子。还是用户地址表，用户和地址可以一对一，可以一对多。
 
@@ -126,23 +132,23 @@ one-to-one and one-to-many associations.
 [source,xml]
 ----
 <!--using association-->
-    <resultMap id="AddressResult" type="com.techprimers.mybatis.springbootmybatis.model.Address">
-        <id property="id" column="id"></id>
-        <result property="street" column="street"></result>
-        <result property="details" column="details"></result>
-    </resultMap>
+<resultMap id="AddressResult" type="com.techprimers.mybatis.springbootmybatis.model.Address">
+     <id property="id" column="id"></id>
+     <result property="street" column="street"></result>
+     <result property="details" column="details"></result>
+</resultMap>
 ----
 
 然后再定义用户对象：
 
 [source,xml]
-----
-  <resultMap id="UserResult" type="com.techprimers.mybatis.springbootmybatis.model.Users">
-        <id property="id" column="id"></id>
-        <result property="name" column="name"></result>
-        <result property="salary" column="salary"></result>
-        <association property="address" resultMap="AddressResult"></association>
-    </resultMap>
+----  
+<resultMap id="UserResult" type="com.techprimers.mybatis.springbootmybatis.model.Users">
+    <id property="id" column="id"></id>
+    <result property="name" column="name"></result>
+    <result property="salary" column="salary"></result>
+    <association property="address" resultMap="AddressResult"></association>
+</resultMap>
 ----
 
 可以看到用户ResultMap有一个association标签，其resultMap指向我们刚才定义的地址ResultMap:
@@ -153,7 +159,7 @@ one-to-one and one-to-many associations.
 <select id="getUsersByIdAssociation" parameterType="int" resultMap="UserResult">
         select u.id,u.name,u.salary,a.id,a.street,a.details from users u inner join address a on u.id = a.userid
         where u.id=#{id}
-    </select>
+</select>
 ----
 
 这个一对一的关系，一次SQL执行就搞定了。
