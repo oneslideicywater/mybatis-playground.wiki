@@ -1,5 +1,5 @@
 == Basic
-
+这个章节不是动态SQL
 [source,java]
 ----
     @Select("select name from users")
@@ -21,9 +21,98 @@
 == Dynamic SQL 
 
 XML 支持全部特性，先说XML
+
 === XML
+下面这个案例以搜索地址为例
 
+==== choose
 
+多选一。基于不同维度选择，比如选择地址可以基于名字选择或者类型选择（步行街，餐饮街）。
 
+[source,xml]
+----
+<select id="elasticSearchAddressChoose" parameterType="hashmap"
+            resultMap="AddressResult">
+        select * from address where
+        
+    <choose>
+        <when test="searchType == 'street'">
+                street like #{street}
+            </when>
+        <when test="searchType == 'details'">
+                details like #{details}
+            </when>
+        <otherwise>
+                true = true
+        </otherwise>
+    </choose>
+</select>
+----
 
+我们传入搜索的类型，它会根据类型选择不同的分支：
 
+[source,java]
+----
+Map<String,Object> map =new HashMap<>();
+map.put("searchType","street");
+map.put("street",street);
+List<Address> list =mapper.elasticSearchAddressChoose(map);
+----
+
+==== where
+
+如果所有的条件都是可选的，那么使用where比较好。
+- 如果street不存在，自动截掉 `and`
+- 如果都不存在，不加where
+[source,xml]
+----
+<select id="elasticSearchAddressWhere" parameterType="hashmap"
+            resultMap="AddressResult">
+    select * from address
+    <where>
+        <if test="street != null">
+                street=#{street}
+        </if>
+        <if test="details != null">
+                and details=#{details}
+        </if>
+    </where>
+</select>
+----
+
+类似的还有set
+
+[source,xml]
+----
+<update id="updateStudent" parameterType="Student">
+ update students
+ <set>
+ <if test="name != null">name=#{name},</if>
+ <if test="email != null">email=#{email},</if>
+ <if test="phone != null">phone=#{phone},</if>
+ </set>
+ where stud_id=#{id}
+</update>
+----
+
+==== foreach
+
+foreach 用于生成IN语句，比如下面的会生成：
+
+[source,xml]
+----
+   
+<select id="elasticSearchAddressForeach" parameterType="hashmap"
+            resultMap="AddressResult">
+        select * from address where id in
+	<foreach collection="idList" item="id" open="(" close=")"
+                 separator=",">
+            #{id}
+        </foreach>
+</select>
+----
+
+[source,sql]
+----
+select * from address where id in ( ? , ? )
+----
