@@ -164,3 +164,47 @@ one-to-one and one-to-many associations.
 
 这个一对一的关系，一次SQL执行就搞定了。
 
+==== 一对多映射
+
+代码重点： 使用collection标签。
+[source,xml]
+----
+<!--ResultMap way-->
+<resultMap id="UserResult" type="com.techprimers.mybatis.springbootmybatis.model.Users">
+    <id property="id" column="id"></id>
+    <result property="name" column="name"></result>
+    <result property="salary" column="salary"></result>
+    <collection property="addresses" resultMap="com.techprimers.mybatis.springbootmybatis.model.Address.AddressResult"></collection>
+</resultMap>
+----
+
+===== select方式
+
+执行两次SQL查询
+
+
+[source,xml]
+----
+<resultMap id="UserResult" type="com.techprimers.mybatis.springbootmybatis.model.Users">
+    <id property="id" column="id"></id>
+    <result property="name" column="name"></result>
+    <result property="salary" column="salary"></result>
+    <!--这里column属性是指向User主键-->
+    <collection property="addresses" column="id" select="com.techprimers.mybatis.springbootmybatis.model.Address.getAddressById"></collection>
+</resultMap>
+
+<!--address.xml-->
+<resultMap id="AddressResult" type="com.techprimers.mybatis.springbootmybatis.model.Address">
+    <id property="id" column="id"></id>
+    <result property="street" column="street"></result>
+    <result property="details" column="details"></result>
+</resultMap>
+<select id="getAddressById" parameterType="int" resultMap="AddressResult">
+        select id,street,details from address where userid=#{userid}
+</select>
+----
+
+
+
+
+
