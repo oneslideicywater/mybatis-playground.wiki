@@ -166,6 +166,7 @@ one-to-one and one-to-many associations.
 
 ==== 一对多映射
 
+===== resultMap方式
 代码重点： 使用collection标签。
 [source,xml]
 ----
