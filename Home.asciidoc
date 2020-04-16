@@ -38,6 +38,7 @@ Welcome to the mybatis-playground wiki!
     <id property="id" column="id"></id>
     <result property="name" column="name"></result>
     <result property="salary" column="salary"></result>
+    <!--这里select属性引用了其他namespace的select方法getAddressById-->
     <association property="address" column="addrid" select="com.techprimers.mybatis.springbootmybatis.model.Address.getAddressById"></association>
 </resultMap>
 ----
