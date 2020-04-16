@@ -1,5 +1,14 @@
 Welcome to the mybatis-playground wiki!
 
+== XML Template
+[source,xml]
+----
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.techprimers.mybatis.springbootmybatis.model.Address"></mapper>
+----
 == Reference List
 
 1. https://mybatis.org/mybatis-3/es/apidocs/org/apache/ibatis/annotations/SelectKey.html#before()[MyBatis  API Documentation]
