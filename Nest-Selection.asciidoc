@@ -1,3 +1,96 @@
+
+= Select 
+
+In this blog,I'll test "select" family.
+
+== model
+
+为了测试，制造一个很不自然地例子。还是用户地址表，用户和地址可以一对一，可以一对多。
+
+怎么说呢？
+
+[source,java]
+----
+public class Users {
+
+    private String name;
+    private Long salary;
+    private Integer id;
+    // 这里为了测试，冗余定义
+    private List<Address> addresses;
+
+    private Address address;
+}
+public class Address {
+    private int id;
+    private String street;
+    private String details;
+    private int userId;
+}
+----
+
+== Simple Selection
+
+[source,xml]
+----
+<select id="findUsersById" parameterType="int"
+            resultType="com.techprimers.mybatis.springbootmybatis.model.Users">
+    select *
+    from users
+    where id = #{id}
+</select>
+
+<select id="getAllUsers" resultType="com.techprimers.mybatis.springbootmybatis.model.Users" >
+     select id as userId,name,salary from users;
+</select>
+----
+
+对应接口方法：
+[source,java]
+----
+Users findUsersById(int id);
+/**get all users**/
+List<Users> getAllUsers();
+----
+
+[WARNING]
+这种方式不会返回Model对象的数据库ID
+
+
+=== using ResultMap
+
+[TIP]
+ResultMaps are used to map the SQL SELECT statement's results to JavaBeans
+properties. We can define ResultMaps and reference this resultMap query from
+several SELECT statements. The MyBatis ResultMaps feature is so powerful that you
+can use it for mapping simple SELECT statements to complex SELECT statements with
+one-to-one and one-to-many associations.
+
+[source,xml]
+----
+<!--ResultMap way-->
+    <resultMap id="UserResult" type="com.techprimers.mybatis.springbootmybatis.model.Users">
+        <id property="id" column="id"></id>
+        <result property="name" column="name"></result>
+        <result property="salary" column="salary"></result>
+    </resultMap>
+
+    <!--resultMap selection-->
+
+    <select id="findUsersByIdRMap" parameterType="int" resultMap="UserResult">
+        select *
+        from users
+        where id = #{id}
+    </select>
+
+    <select id="getAllUsersRMap" resultMap="UserResult">
+        select id as userId, name, salary
+        from users;
+    </select>
+----
+
+注意到 `select` 标签已经变成了 `resultMap`,而不是 `resultType`
+
 == Nest Selection
 
 === By Annotation 
@@ -13,11 +106,55 @@
     List<Users> findById();
 ----
 
-`column = "id"` Users表中的id作为参数传递到`AddressMapper.getAddressById`的方法。
+`column = "id"`  Users表中的id作为参数传递到 `AddressMapper.getAddressById` 的方法。
 
-`AddressMapper.getAddressById`如下：
+`AddressMapper.getAddressById` 如下：
 [source,java]
 ----
  @Select("select * from address where userid=#{userId}")
     List<Address> getAddressById(Integer userId);
 ----
+
+=== By XML
+
+==== 一对一映射
+
+下面使用association方式进行联表查询：
+
+先弄被嵌套的地址类对应的ResultMap
+
+[source,xml]
+----
+<!--using association-->
+    <resultMap id="AddressResult" type="com.techprimers.mybatis.springbootmybatis.model.Address">
+        <id property="id" column="id"></id>
+        <result property="street" column="street"></result>
+        <result property="details" column="details"></result>
+    </resultMap>
+----
+
+然后再定义用户对象：
+
+[source,xml]
+----
+  <resultMap id="UserResult" type="com.techprimers.mybatis.springbootmybatis.model.Users">
+        <id property="id" column="id"></id>
+        <result property="name" column="name"></result>
+        <result property="salary" column="salary"></result>
+        <association property="address" resultMap="AddressResult"></association>
+    </resultMap>
+----
+
+可以看到用户ResultMap有一个association标签，其resultMap指向我们刚才定义的地址ResultMap:
+
+定义一个查询使用上面的User ResultMap
+[source,xml]
+----
+<select id="getUsersByIdAssociation" parameterType="int" resultMap="UserResult">
+        select u.id,u.name,u.salary,a.id,a.street,a.details from users u inner join address a on u.id = a.userid
+        where u.id=#{id}
+    </select>
+----
+
+这个一对一的关系，一次SQL执行就搞定了。
+
