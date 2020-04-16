@@ -9,6 +9,39 @@ Welcome to the mybatis-playground wiki!
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.techprimers.mybatis.springbootmybatis.model.Address"></mapper>
 ----
+
+== 如何引用其他XML文件的对象
+
+从<<XML Template>>中可以看到每个xml文件的mapper元素都对应了一个namespace,使用这个namespace的加 `.{id}`就可以引用某个元素。
+
+比如address.xml定义了一个select语句：
+[source,xml]
+----
+<mapper namespace="com.techprimers.mybatis.springbootmybatis.model.Address">
+    <!--using association-->
+    <resultMap id="AddressResult" type="com.techprimers.mybatis.springbootmybatis.model.Address">
+        <id property="id" column="id"></id>
+        <result property="street" column="street"></result>
+        <result property="details" column="details"></result>
+    </resultMap>
+    <select id="getAddressById" parameterType="int" resultMap="AddressResult">
+        select id,street,details from address where id=#{id}
+    </select>
+</mapper>
+----
+
+那么在user.xml就可以这样引用：
+[source,xml]
+----
+<!--ResultMap way-->
+<resultMap id="UserResult" type="com.techprimers.mybatis.springbootmybatis.model.Users">
+    <id property="id" column="id"></id>
+    <result property="name" column="name"></result>
+    <result property="salary" column="salary"></result>
+    <association property="address" column="addrid" select="com.techprimers.mybatis.springbootmybatis.model.Address.getAddressById"></association>
+</resultMap>
+----
+
 == Reference List
 
 1. https://mybatis.org/mybatis-3/es/apidocs/org/apache/ibatis/annotations/SelectKey.html#before()[MyBatis  API Documentation]
