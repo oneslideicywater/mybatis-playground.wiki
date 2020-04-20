@@ -66,15 +66,16 @@ System.out.println(users.getId());
 ----
     @GetMapping("/update")
     private List<Users> update() {
-
+        //新建一个用户
         Users users = new Users();
         users.setName("Youtube");
         users.setSalary(2333L);
-
+        //插入这个用户
         usersMapper.insert(users);
         Address address=new Address();
         address.setStreet("fifth avenue");
         address.setDetails("what");
+        // 通过user的getter方法获取刚刚插入的user主键
         address.setUserId(users.getId());
 
         addressMapper.insert(address);
