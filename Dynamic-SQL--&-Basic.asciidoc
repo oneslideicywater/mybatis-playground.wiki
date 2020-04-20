@@ -1,5 +1,5 @@
 == Basic
-这个章节不是动态SQL
+简单的SQL语句用注解写比较简单，下面是注解方式实现增删改查。
 [source,java]
 ----
     @Select("select name from users")
