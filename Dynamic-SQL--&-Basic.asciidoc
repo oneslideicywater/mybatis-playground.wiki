@@ -116,3 +116,7 @@ foreach 用于生成IN语句，比如下面的会生成：
 ----
 select * from address where id in ( ? , ? )
 ----
+
+=== 原理简析
+
+利用代理模式进行SQL语句的动态拼接。
