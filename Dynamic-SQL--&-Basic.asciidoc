@@ -62,8 +62,9 @@ List<Address> list =mapper.elasticSearchAddressChoose(map);
 ==== where
 
 如果所有的条件都是可选的，那么使用where比较好。
+
 - 如果street不存在，自动截掉 `and`
-- 如果都不存在，不加where
+- 如果一个条件都不存在，不加where
 [source,xml]
 ----
 <select id="elasticSearchAddressWhere" parameterType="hashmap"
@@ -111,7 +112,7 @@ foreach 用于生成IN语句，比如下面的会生成：
         </foreach>
 </select>
 ----
-
+以上传入一个List,产生的SQL语句类似：
 [source,sql]
 ----
 select * from address where id in ( ? , ? )
