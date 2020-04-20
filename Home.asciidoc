@@ -12,7 +12,7 @@ Welcome to the mybatis-playground wiki!
 
 == 如何引用其他XML文件的对象
 
-从<<XML Template>>中可以看到每个xml文件的mapper元素都对应了一个namespace,使用这个namespace的加 `.{id}`就可以引用某个元素。
+从<<XML Template>>中可以看到每个xml文件的mapper元素都对应了一个namespace,使用这个namespace的加 `.{id}` 就可以引用某个元素。
 
 比如address.xml定义了一个select语句：
 [source,xml]
