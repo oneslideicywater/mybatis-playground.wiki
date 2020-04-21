@@ -124,7 +124,7 @@ https://mybatis.org/generator/index.html[Introduction to MyBatis Generator]
 ----
 <classPathEntry location="src/main/resources/mysql-connector-java-8.0.15.jar" />
 ----
-这个是mysql驱动类的jar包，可以在maven ``.m2/mysql``中找到，另外我在项目中也搞了一份 ``resources``
+这个是mysql驱动类的jar包，可以在maven ``.m2\repository\mysql\mysql-connector-java\8.0.13``中找到，另外我在项目中也搞了一份 ``resources``
 
 === model
 
