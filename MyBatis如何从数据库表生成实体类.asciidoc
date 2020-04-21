@@ -2,3 +2,125 @@
 
 https://mybatis.org/generator/index.html[Introduction to MyBatis Generator]
 
+== Maven
+接下来，我们使用maven来自动生成mybatis需要的xml,mapper和model,文档结构如下：
+
+[source,bash]
+----
+.
+├── main
+│   ├── java
+│   │   └── com
+│   │       └── oneslide
+│   │           └── mybatis
+│   │                //omitted            
+│   └── resources
+│       ├── application.properties
+│       ├── generatorConfig.xml
+│       ├── init.sql
+│       ├── mapper
+│       │   ├── AddressMapper.xml
+│       │   ├── address.xml
+│       │   └── users.xml
+│       └── mysql-connector-java-8.0.15.jar
+----
+
+其中``generatorConfig.xml``是Mybatis generator的配置文件。
+
+配置文件如下：
+[source,xml]
+----
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE generatorConfiguration
+        PUBLIC "-//mybatis.org//DTD MyBatis Generator Configuration 1.0//EN"
+        "http://mybatis.org/dtd/mybatis-generator-config_1_0.dtd">
+
+<generatorConfiguration>
+    <classPathEntry location="src/main/resources/mysql-connector-java-8.0.15.jar" />
+
+    <context id="DB2Tables" targetRuntime="MyBatis3">
+        <jdbcConnection driverClass="com.mysql.cj.jdbc.Driver"
+                        connectionURL="jdbc:mysql://192.168.1.3:3306/test?serverTimezone=GMT%2B8"
+                        userId="root"
+                        password="One.00000">
+        </jdbcConnection>
+
+        <javaTypeResolver >
+            <property name="forceBigDecimals" value="false" />
+        </javaTypeResolver>
+
+        <javaModelGenerator targetPackage="com.oneslide.mybatis.mybatis.model" targetProject="src/main/java">
+            <property name="enableSubPackages" value="true" />
+            <property name="trimStrings" value="true" />
+        </javaModelGenerator>
+
+        <sqlMapGenerator targetPackage="mapper"  targetProject="src/main/resources">
+            <property name="enableSubPackages" value="true" />
+        </sqlMapGenerator>
+
+        <javaClientGenerator type="XMLMAPPER" targetPackage="com.oneslide.mybatis.mybatis.mapper"  targetProject="src/main/java">
+            <property name="enableSubPackages" value="true" />
+        </javaClientGenerator>
+
+        <table schema="test" tableName="Address" domainObjectName="Address" >
+            <property name="useActualColumnNames" value="false"/>
+            <generatedKey column="ID" sqlStatement="MySQL" identity="true" />
+        </table>
+
+    </context>
+</generatorConfiguration>
+----
+
+接下来逐一分析XML文档的配置：
+
+== 驱动类
+
+[source,xml]
+----
+<classPathEntry location="src/main/resources/mysql-connector-java-8.0.15.jar" />
+----
+这个是mysql驱动类的jar包，可以在maven ``.m2/mysql``中找到，另外我在项目中也搞了一份 ``resources``
+
+== model
+
+[source,xml]
+----
+<javaModelGenerator targetPackage="com.oneslide.mybatis.mybatis.model" targetProject="src/main/java">
+    <property name="enableSubPackages" value="true" />
+    <property name="trimStrings" value="true" />
+</javaModelGenerator>
+----
+对应model对象，``targetProject="src/main/java"``相对路径为项目根目录，``targetPackage="com.oneslide.mybatis.mybatis.model"``对应生成类的包。
+
+== xml
+
+[source,xml]
+----
+<sqlMapGenerator targetPackage="mapper"  targetProject="src/main/resources">
+      <property name="enableSubPackages" value="true" />
+ </sqlMapGenerator>
+----
+对应mybatis xml文件
+
+== mapper 接口
+[source,xml]
+----
+<javaClientGenerator type="XMLMAPPER" targetPackage="com.oneslide.mybatis.mybatis.mapper"  targetProject="src/main/java">
+     <property name="enableSubPackages" value="true" />
+</javaClientGenerator>
+----
+对应接口类
+
+== 目标表结构集合
+
+[source,xml]
+----
+ <table schema="test" tableName="Address" domainObjectName="Address" >
+            <property name="useActualColumnNames" value="false"/>
+            <generatedKey column="ID" sqlStatement="MySQL" identity="true" />
+ </table>
+----
+对应需要处理的表。
+
+
+
