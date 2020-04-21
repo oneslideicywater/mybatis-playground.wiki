@@ -1,8 +1,51 @@
+= 如何自动生成 model,xml,mapper？
+lifengqian@unicloud.com
+version 1.0.0 20190103
+:toc:
+:toc-title: Content
+:toclevels: 3
+:sectnums:
+
 == 工具
 
 https://mybatis.org/generator/index.html[Introduction to MyBatis Generator]
 
+如果想要查看Mybatis Generator配置文件： https://mybatis.org/generator/configreference/xmlconfig.html[MyBatis GeneratorXML Configuration File Reference]
+
+如果想要查看Maven依赖，参考： https://mybatis.org/generator/running/runningWithMaven.html[Running MyBatis Generator With Maven]
+
+
 == Maven
+
+=== 引入依赖
+
+==== Spring boot
+[source,xml]
+----
+<dependencies>
+   <dependency>
+      <groupId>org.mybatis.spring.boot</groupId>
+      <artifactId>mybatis-spring-boot-starter</artifactId>
+      <version>1.3.0</version>
+   </dependency>
+   <dependency>
+      <groupId>mysql</groupId>
+      <artifactId>mysql-connector-java</artifactId>
+      <scope>runtime</scope>
+      <version>8.0.13</version>
+   </dependency>
+</dependencies>
+<build>
+   <plugins>
+      <plugin>
+         <groupId>org.mybatis.generator</groupId>
+         <artifactId>mybatis-generator-maven-plugin</artifactId>
+         <version>1.4.0</version>
+      </plugin>
+   </plugins>
+</build>
+----
+=== 项目结构
 接下来，我们使用maven来自动生成mybatis需要的xml,mapper和model,文档结构如下：
 
 [source,bash]
@@ -26,6 +69,8 @@ https://mybatis.org/generator/index.html[Introduction to MyBatis Generator]
 ----
 
 其中``generatorConfig.xml``是Mybatis generator的配置文件。
+
+== mybatis generator 配置文件
 
 配置文件如下：
 [source,xml]
@@ -73,7 +118,7 @@ https://mybatis.org/generator/index.html[Introduction to MyBatis Generator]
 
 接下来逐一分析XML文档的配置：
 
-== 驱动类
+=== 驱动类
 
 [source,xml]
 ----
@@ -81,7 +126,7 @@ https://mybatis.org/generator/index.html[Introduction to MyBatis Generator]
 ----
 这个是mysql驱动类的jar包，可以在maven ``.m2/mysql``中找到，另外我在项目中也搞了一份 ``resources``
 
-== model
+=== model
 
 [source,xml]
 ----
@@ -92,7 +137,7 @@ https://mybatis.org/generator/index.html[Introduction to MyBatis Generator]
 ----
 对应model对象，``targetProject="src/main/java"``相对路径为项目根目录，``targetPackage="com.oneslide.mybatis.mybatis.model"``对应生成类的包。
 
-== xml
+=== xml
 
 [source,xml]
 ----
@@ -102,7 +147,7 @@ https://mybatis.org/generator/index.html[Introduction to MyBatis Generator]
 ----
 对应mybatis xml文件
 
-== mapper 接口
+=== mapper 接口
 [source,xml]
 ----
 <javaClientGenerator type="XMLMAPPER" targetPackage="com.oneslide.mybatis.mybatis.mapper"  targetProject="src/main/java">
@@ -111,7 +156,7 @@ https://mybatis.org/generator/index.html[Introduction to MyBatis Generator]
 ----
 对应接口类
 
-== 目标表结构集合
+=== 目标表结构集合
 
 [source,xml]
 ----
